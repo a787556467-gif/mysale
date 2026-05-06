@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: 53mm 45mm; /* 設定每張標籤寬5.3公分，高4.5公分 */
+            margin: 0;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+        .card {
+            width: 53mm;
+            height: 45mm;
+            padding: 4mm;
+            box-sizing: border-box;
+            border-bottom: 1px dashed #bbb; /* 裁切虛線 */
+            page-break-after: always;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: white;
+            text-align: center;
+        }
+        .brand { 
+            font-size: 13pt; 
+            font-weight: bold;
+            color: #333;
+            border: 1.5px solid #333;
+            padding: 1mm;
+            margin-bottom: 1mm;
+        }
+        .name { 
+            font-size: 16pt; 
+            font-weight: bold; 
+            margin: auto 0;
+            line-height: 1.2;
+            word-break: break-all;
+            color: #000;
+        }
+        .footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            margin-top: 1mm;
+        }
+        .size { 
+            background: #000; 
+            color: #fff; 
+            padding: 1mm 2mm; 
+            font-size: 12pt; 
+            font-weight: bold;
+            min-width: 8mm;
+        }
+        /* 如果尺寸為空，則隱藏黑色方塊 */
+        .size:empty {
+            visibility: hidden;
+        }
+        .price { 
+            font-size: 24pt; 
+            font-weight: 1000; 
+            text-align: right;
+            flex-grow: 1;
+        }
+        .price::before { 
+            content: '$'; 
+            font-size: 14pt; 
+            margin-right: 0.5mm;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const data = [
+            ["珍珠貝比", "夜色戀心", "550", "12m"],
+            ["珍珠貝比", "藍花白底Pbj套裝", "520", "24m"],
+            ["懶媽", "髮帶", "260", ""],
+            ["MIbaby", "髮帶", "400", ""],
+            ["黎安舞兜", "髮帶", "300", ""],
+            ["貝殼屋", "髮帶", "400", ""],
+            ["不知道品牌", "髮帶", "250", ""],
+            ["Doremi", "髮帶", "450", ""],
+            ["不知道品牌", "髮帶", "300", ""],
+            ["Comi可米", "大綁", "350", ""],
+            ["海媽", "髮帶", "498", ""],
+            ["懶媽", "髮帶", "350", ""],
+            ["海媽", "髮帶", "498", ""],
+            ["珍珠貝比", "喫茶聖代店後v蝴蝶結洋", "850", "S"],
+            ["珍珠貝比", "深藍白花套裝", "560", "12m"],
+            ["珍珠貝比", "花影間綁帶", "550", "18m"],
+            ["珍珠貝比", "小北爛背心洋-夢境花語", "599", "M"],
+            ["Doremi", "熊耳髮帶", "350", ""],
+            ["Rerema", "扭扭髮帶", "350", ""],
+            ["海媽", "髮帶", "498", ""],
+            ["海媽", "髮帶", "498", ""],
+            ["海媽", "髮帶", "498", ""],
+            ["GL sunny ", "美背豹紋", "650", "S"],
+            ["珍珠貝比", "紫玫瑰", "580", "18m"],
+            ["珍珠貝比", "曉櫻流沙", "799", "S"],
+            ["珍珠貝比", "晨曦花影", "680", "90"],
+            ["珍珠貝比", "黑底花制服", "499", "24m"],
+            ["珍珠貝比", "奶油底花套裝", "520", "12m"],
+            ["不知道品牌", "髮帶2條", "550", ""],
+            ["AgabangR", "紅色美背澎湖洋", "469", "3"],
+            ["An家", "翻領小精靈", "600", "80"],
+            ["珍珠貝比", "富貴格格", "650", "M"],
+            ["珍珠貝比", "蒼庭之花", "580", "24m"],
+            ["珍珠貝比", "過年戰袍", "580", "24m"]
+        ];
+
+        data.forEach(item => {
+            document.write(`
+                <div class="card">
+                    <div class="brand">${item[0]}</div>
+                    <div class="name">${item[1]}</div>
+                    <div class="footer">
+                        <div class="size">${item[3]}</div>
+                        <div class="price">${item[2]}</div>
+                    </div>
+                </div>
+            `);
+        });
+    </script>
+</body>
+</html>
